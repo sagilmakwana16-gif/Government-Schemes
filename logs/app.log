@@ -310,3 +310,50 @@ httpx.ConnectError: [Errno 11001] getaddrinfo failed in query.
 [2026-10-12 12:10:11] [INFO] [db:84] - Saved conversation entry [ID: 9] for session 'default' (question: my name sagil...)
 [2026-10-12 12:10:11] [INFO] [app:110] - /get_response completed in 4034 ms [session_id='default', reply_len=109, sources_count=1]
 [2026-10-12 12:10:11] [INFO] [werkzeug:97] - 127.0.0.1 - - [12/Oct/2026 12:10:11] "POST /get_response HTTP/1.1" 200 -
+[2026-11-27 12:03:58] [ERROR] [chroma_db_config.py:25] - GEMINI_API_KEY environment variable is missing for Gemini embeddings.
+[2026-11-27 12:03:58] [ERROR] [app:39] - Error verifying/initializing ChromaDB knowledge base: GEMINI_API_KEY environment variable is required for Gemini embeddings.
+Traceback (most recent call last):
+  File "C:\Users\st\Documents\GitHub\Government-Schemes\app.py", line 30, in init_knowledge_base
+    col = get_or_create_collection()
+  File "C:\Users\st\Documents\GitHub\Government-Schemes\utils\chroma_db_config.py", line 73, in get_or_create_collection
+    embedding_fn = GeminiEmbeddingFunction()
+  File "C:\Users\st\Documents\GitHub\Government-Schemes\utils\chroma_db_config.py", line 26, in __init__
+    raise ValueError("GEMINI_API_KEY environment variable is required for Gemini embeddings.")
+ValueError: GEMINI_API_KEY environment variable is required for Gemini embeddings.
+[2026-11-27 12:03:58] [INFO] [db:36] - Initializing SQLite database at 'C:\Users\st\Documents\GitHub\Government-Schemes\data\conversations.db'...
+[2026-11-27 12:03:58] [INFO] [db:54] - SQLite database tables and indexes verified successfully.
+[2026-11-27 12:03:58] [INFO] [app:47] - SQLite conversation history database initialized.
+[2026-11-27 12:03:58] [INFO] [werkzeug:97] - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[2026-11-27 12:03:58] [INFO] [werkzeug:97] - [33mPress CTRL+C to quit[0m
+[2026-11-27 12:03:58] [INFO] [werkzeug:97] -  * Restarting with stat
+[2026-11-27 12:04:00] [ERROR] [chroma_db_config.py:25] - GEMINI_API_KEY environment variable is missing for Gemini embeddings.
+[2026-11-27 12:04:00] [ERROR] [app:39] - Error verifying/initializing ChromaDB knowledge base: GEMINI_API_KEY environment variable is required for Gemini embeddings.
+Traceback (most recent call last):
+  File "C:\Users\st\Documents\GitHub\Government-Schemes\app.py", line 30, in init_knowledge_base
+    col = get_or_create_collection()
+  File "C:\Users\st\Documents\GitHub\Government-Schemes\utils\chroma_db_config.py", line 73, in get_or_create_collection
+    embedding_fn = GeminiEmbeddingFunction()
+  File "C:\Users\st\Documents\GitHub\Government-Schemes\utils\chroma_db_config.py", line 26, in __init__
+    raise ValueError("GEMINI_API_KEY environment variable is required for Gemini embeddings.")
+ValueError: GEMINI_API_KEY environment variable is required for Gemini embeddings.
+[2026-11-27 12:04:00] [INFO] [db:36] - Initializing SQLite database at 'C:\Users\st\Documents\GitHub\Government-Schemes\data\conversations.db'...
+[2026-11-27 12:04:00] [INFO] [db:54] - SQLite database tables and indexes verified successfully.
+[2026-11-27 12:04:00] [INFO] [app:47] - SQLite conversation history database initialized.
+[2026-11-27 12:04:00] [WARNING] [werkzeug:97] -  * Debugger is active!
+[2026-11-27 12:04:00] [INFO] [werkzeug:97] -  * Debugger PIN: 505-162-172
+[2026-11-27 12:04:09] [INFO] [werkzeug:97] - 127.0.0.1 - - [27/Nov/2026 12:04:09] "GET / HTTP/1.1" 200 -
+[2026-11-27 12:05:03] [INFO] [app:63] - Incoming /get_response [session_id='default', ip='127.0.0.1', message_len=28]
+[2026-11-27 12:05:03] [ERROR] [chroma_db_config.py:25] - GEMINI_API_KEY environment variable is missing for Gemini embeddings.
+[2026-11-27 12:05:03] [ERROR] [app:121] - Unexpected error processing /get_response for session 'default': GEMINI_API_KEY environment variable is required for Gemini embeddings.
+Traceback (most recent call last):
+  File "C:\Users\st\Documents\GitHub\Government-Schemes\app.py", line 80, in get_response
+    chunks = query_vector_store(user_message, n_results=3)
+  File "C:\Users\st\Documents\GitHub\Government-Schemes\utils\chroma_db_config.py", line 126, in query_vector_store
+    collection = get_or_create_collection()
+  File "C:\Users\st\Documents\GitHub\Government-Schemes\utils\chroma_db_config.py", line 73, in get_or_create_collection
+    embedding_fn = GeminiEmbeddingFunction()
+  File "C:\Users\st\Documents\GitHub\Government-Schemes\utils\chroma_db_config.py", line 26, in __init__
+    raise ValueError("GEMINI_API_KEY environment variable is required for Gemini embeddings.")
+ValueError: GEMINI_API_KEY environment variable is required for Gemini embeddings.
+[2026-11-27 12:05:03] [INFO] [werkzeug:97] - 127.0.0.1 - - [27/Nov/2026 12:05:03] "[35m[1mPOST /get_response HTTP/1.1[0m" 500 -

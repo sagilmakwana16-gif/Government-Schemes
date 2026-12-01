@@ -77,7 +77,12 @@ def get_response():
         history_pairs = get_last_n_qa_pairs(session_id, limit=5)
 
         # Retrieve top relevant context chunks from ChromaDB PersistentClient
-        chunks = query_vector_store(user_message, n_results=3)
+        
+        chunks = query_vector_store(user_message, n_results=8)
+
+        for chunk in chunks:
+         print("PDF SOURCE:", chunk.get("metadata", {}).get("source"))
+
 
         # Format deduplicated sources for the UI
         sources = []

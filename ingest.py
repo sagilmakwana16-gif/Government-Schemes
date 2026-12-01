@@ -19,7 +19,7 @@ def ingest_documents(data_dir: str = "data", reset: bool = False) -> int:
     """Scans the given data directory for PDF files, extracts and chunks text,
 
     and indexes them into the persistent ChromaDB collection.
-    """
+    """ 
     if not os.path.exists(data_dir):
         logger.warning("Ingest directory '%s' does not exist.", data_dir)
         return 0
@@ -64,6 +64,8 @@ def ingest_documents(data_dir: str = "data", reset: bool = False) -> int:
                 pdf_path,
             )
             all_chunks.extend(chunks)
+            print("PDF:", os.path.basename(pdf_path))
+            print("CHUNKS:", len(chunks))
         except Exception as e:
             logger.error("Error processing PDF '%s': %s", pdf_path, e)
 
